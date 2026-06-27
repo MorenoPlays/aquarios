@@ -1,0 +1,19 @@
+{
+  "name": "aquarios",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "api": "npm run dev --workspace=api",
+    "frontend": "npm run dev --workspace=frontend",
+    "dev": "concurrently \"npm run api\" \"npm run frontend\"",
+    "install:all": "npm install --workspace=api && npm install --workspace=frontend",
+    "build": "npm run build --workspace=api && npm run build --workspace=frontend"
+  },
+  "workspaces": [
+    "api",
+    "frontend"
+  ],
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}
